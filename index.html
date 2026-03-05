@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=800">
+    <title>Tangxiu Fu / 付棠修 – Applied AI Expert Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style type="text/css">
+        /* ── Reset & Base ── */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', Verdana, Helvetica, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            background: #fafafa;
+        }
+
+        a {
+            color: #1772d0;
+            text-decoration: none;
+        }
+
+        a:focus,
+        a:hover {
+            color: #f09228;
+        }
+
+        strong {
+            font-weight: 700;
+        }
+
+        code {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: 13px;
+            background: #f0f0f0;
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+
+        /* ── Custom Tags (matching reference style) ── */
+        name {
+            font-family: 'Lato', Verdana, Helvetica, sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            display: block;
+        }
+
+        subtitle {
+            font-family: 'Lato', Verdana, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: #555;
+            display: block;
+            margin-top: 4px;
+        }
+
+        heading {
+            font-family: 'Lato', Verdana, Helvetica, sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #222;
+            display: block;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #1772d0;
+            margin-bottom: 12px;
+        }
+
+        subheading {
+            font-family: 'Lato', Verdana, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            display: block;
+            margin-top: 14px;
+            margin-bottom: 4px;
+        }
+
+        /* ── Layout ── */
+        .outer-table {
+            width: 860px;
+            margin: 0 auto;
+            background: #fff;
+            border-left: 1px solid #e8e8e8;
+            border-right: 1px solid #e8e8e8;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        td, th, tr, p {
+            font-family: 'Lato', Verdana, Helvetica, sans-serif;
+            font-size: 14px;
+        }
+
+        /* ── Photo ── */
+        .profile-photo {
+            width: 220px;
+            border-radius: 12px;
+            border: 3px solid #e8e8e8;
+        }
+
+        /* ── Tag pills ── */
+        .tag {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #1a5fa8;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin: 2px 3px 2px 0;
+            font-weight: 400;
+        }
+
+        .tag-green {
+            background: #e6f4ea;
+            color: #1e7e34;
+        }
+
+        .tag-orange {
+            background: #fef3e2;
+            color: #c87a1a;
+        }
+
+        .tag-purple {
+            background: #f3e8fd;
+            color: #7b2cbf;
+        }
+
+        /* ── Highlight box ── */
+        .highlight-box {
+            background: #f7f9fc;
+            border-left: 4px solid #1772d0;
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* ── Project card ── */
+        .project-card {
+            background: #fafbfd;
+            border: 1px solid #e8ecf0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 12px 0;
+        }
+
+        .project-card subheading {
+            margin-top: 0;
+            color: #1772d0;
+            font-size: 15px;
+        }
+
+        .project-meta {
+            font-size: 13px;
+            color: #666;
+            margin: 4px 0 8px 0;
+        }
+
+        .impact-badge {
+            display: inline-block;
+            background: #d4edda;
+            color: #155724;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        /* ── Skills grid ── */
+        .skills-table td {
+            vertical-align: top;
+            padding: 6px 12px 6px 0;
+            font-size: 13px;
+        }
+
+        .skills-table .skill-label {
+            font-weight: 700;
+            white-space: nowrap;
+            color: #555;
+            padding-right: 10px;
+            min-width: 130px;
+        }
+
+        /* ── Education ── */
+        .edu-item {
+            margin-bottom: 10px;
+        }
+
+        .edu-item strong {
+            color: #222;
+        }
+
+        .edu-detail {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 16px 0;
+            color: #999;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        /* ── Links row ── */
+        .links-row a {
+            display: inline-block;
+            padding: 4px 0;
+        }
+
+        .links-row .sep {
+            color: #ccc;
+            margin: 0 4px;
+        }
+
+        /* ── Bullet lists ── */
+        ul {
+            margin: 6px 0 6px 18px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <table class="outer-table" border="0" align="center" cellspacing="0" cellpadding="0">
+        <tr>
+            <td>
+
+                <!-- ════════════════════════════════════════════
+                     HEADER: Name + Bio + Photo
+                     ════════════════════════════════════════════ -->
+                <table width="100%" align="center" border="0" cellspacing="0" cellpadding="24">
+                    <tr>
+                        <td width="65%" valign="top">
+                            <p align="center">
+                                <name>Tangxiu Fu / 付棠修</name>
+                                <subtitle>Applied AI Expert Engineer</subtitle>
+                            </p>
+                            <p align="center" style="margin-top:6px; font-size:13px; color:#666;">
+                                Beijing, China
+                            </p>
+                            <p align="center" style="margin-top:4px;">
+                                <code>futangxiu [at] gmail [dot] com</code>
+                            </p>
+                            <p style="margin-top:14px;">
+                                Applied AI / ML Algorithm Expert Engineer with 10 years of experience shipping ML systems
+                                in large-scale internet products, spanning
+                                <strong>Search / Recommendations / Ads (6 years)</strong> and
+                                <strong>NLP + LLM (4 years)</strong>.
+                            </p>
+                            <p style="margin-top:10px;">
+                                I specialize in taking models from research to production&mdash;owning the full loop
+                                from <strong>problem framing &rarr; data &amp; training &rarr;
+                                evaluation &rarr; online A/B &rarr; cost/latency optimization &rarr; reliable
+                                deployment</strong>. I'm comfortable leading high-impact initiatives across
+                                <strong>retrieval, ranking (coarse-to-fine), re-ranking, and hybrid/mixing</strong>,
+                                and I also build <strong>LLM systems (CPT/SFT/DPO/RL), RAG pipelines, and
+                                LLM-as-a-judge evaluation frameworks</strong>.
+                            </p>
+                            <p align="center" class="links-row" style="margin-top:14px;">
+                                <a href="mailto:tafu@coupang.com">Email</a>
+                                <span class="sep">/</span>
+                                <a href="#">GitHub</a>
+                                <span class="sep">/</span>
+                                <a href="#">LinkedIn</a>
+                                <span class="sep">/</span>
+                                <a href="#">Resume PDF</a>
+                            </p>
+                        </td>
+                        <td width="35%" valign="top" align="center" style="padding-top:30px;">
+                            <!-- Replace src with your photo path -->
+                            <img src="photo.jpg" class="profile-photo"
+                                 alt="Profile Photo"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div style="display:none; width:200px; height:240px; background:#e8ecf0;
+                                        border-radius:12px; align-items:center; justify-content:center;
+                                        color:#999; font-size:14px; text-align:center;">
+                                Your Photo<br>Here
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- ════════════════════════════════════════════
+                     HIGHLIGHTS
+                     ════════════════════════════════════════════ -->
+                <table width="100%" align="center" border="0" cellspacing="0" cellpadding="24">
+                    <tr>
+                        <td>
+                            <heading>Highlights</heading>
+                            <div class="highlight-box">
+                                <ul style="margin-left:16px;">
+                                    <li>Built multimodal LLM solutions for e-commerce content understanding;
+                                        delivered measurable business impact via online A/B tests.</li>
+                                    <li>Led multiple large-scale launches in ads / search / recs with consistent
+                                        metric gains and production-grade reliability.</li>
+                                    <li>Strong engineering depth: hands-on in code, systems, data pipelines, and
+                                        model serving; strong cross-team communication.</li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- ════════════════════════════════════════════
+                     SKILLS & TOOLS
+                     ════════════════════════════════════════════ -->
+                <table width="100%" align="center" border="0" cellspacing="0" cellpadding="24">
+                    <tr>
+                        <td>
+                            <heading>Skills &amp; Tools</heading>
+
+                            <subheading>Core Competencies</subheading>
+                            <p style="margin-bottom:4px;">
+                                <span class="tag">LLM / Multimodal</span>
+                                <span class="tag">Search / Recs / Ads</span>
+                                <span class="tag">Online A/B Testing</span>
+                                <span class="tag">Distributed Training</span>
+                                <span class="tag">RLHF / RLVR Alignment</span>
+                                <span class="tag">RAG Pipelines</span>
+                                <span class="tag">LLM-as-a-Judge</span>
+                            </p>
+
+                            <table class="skills-table" style="margin-top:12px;" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td class="skill-label">LLM / Multimodal</td>
+                                    <td>Tokenization, Pretraining, Alignment (SFT/DPO/RLHF/RLVR), Prompting,
+                                        Evaluation, Safety, Inference Optimization, Multi-modal to Agents</td>
+                                </tr>
+                                <tr>
+                                    <td class="skill-label">Search / Recs / Ads</td>
+                                    <td>Retrieval &rarr; Coarse Ranking &rarr; Fine Ranking &rarr; Re-ranking
+                                        &rarr; Mixing; CTR/CVR modeling, debiasing, multi-task learning,
+                                        two-tower, sequence models</td>
+                                </tr>
+                                <tr>
+                                    <td class="skill-label">Experimentation</td>
+                                    <td>Online A/B testing, offline-online consistency, badcase-driven iteration,
+                                        scalable evaluation and monitoring</td>
+                                </tr>
+                                <tr>
+                                    <td class="skill-label">ML/DL</td>
+                                    <td>Transformers (BERT/GPT/Llama/Qwen), multi-task learning,
+                                        representation learning, causal/uplift modeling</td>
+                                </tr>
+                                <tr>
+                                    <td class="skill-label">LLM Alignment</td>
+                                    <td>CPT, SFT, DPO, RM, RLHF, RLVR (incl. reward design &amp;
+                                        anti-hacking)</td>
+                                </tr>
+                                <tr>
+                                    <td class="skill-label">Frameworks</td>
+                                    <td>
+                                        <span class="tag tag-green">PyTorch</span>
+                                        <span class="tag tag-green">TensorFlow</span>
+                                        <span class="tag tag-green">HF Transformers</span>
+                                        <span class="tag tag-green">TRL</span>
+                                        <span class="tag tag-green">DeepSpeed</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="skill-label">Languages</td>
+                                    <td>
+                                        <span class="tag tag-purple">Python</span>
+                                        <span class="tag tag-purple">C/C++</span>
+                                        <span class="tag tag-purple">Java</span>
+                                        <span class="tag tag-purple">Scala</span>
+                                        <span class="tag tag-purple">Shell</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="skill-label">Data &amp; Infra</td>
+                                    <td>
+                                        <span class="tag tag-orange">Hadoop/HDFS</span>
+                                        <span class="tag tag-orange">Hive</span>
+                                        <span class="tag tag-orange">Spark</span>
+                                        <span class="tag tag-orange">Flink</span>
+                                        <span class="tag tag-orange">Redis</span>
+                                        <span class="tag tag-orange">MySQL</span>
+                                        <span class="tag tag-orange">Kafka</span>
+                                        <span class="tag tag-orange">ClickHouse</span>
+                                        <span class="tag tag-orange">Neo4j</span>
+                                        <span class="tag tag-orange">Qdrant</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="skill-label">Communication</td>
+                                    <td>Fluent in reading/writing English technical docs and papers</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- ════════════════════════════════════════════
+                     PROJECTS
+                     ════════════════════════════════════════════ -->
+                <table width="100%" align="center" border="0" cellspacing="0" cellpadding="24">
+                    <tr>
+                        <td>
+                            <heading>Selected Projects</heading>
+
+                            <!-- ── LLM / VLLM ── -->
+                            <subheading style="font-size:17px; color:#1772d0; margin-bottom:8px;">
+                                LLM / VLLM</subheading>
+
+                            <div class="project-card">
+                                <subheading> LLM Summary for E-commerce (Coupang)</subheading>
+                                <p class="project-meta">
+                                    <strong>Goal:</strong> Generate product summaries with key specs and selling
+                                    points from title + images.
+                                </p>
+                                <p class="project-meta">
+                                    <strong>Stack:</strong>
+                                    <span class="tag tag-green">CPT</span>
+                                    <span class="tag tag-green">SFT</span>
+                                    <span class="tag tag-green">RLVR (GRPO/GSPO)</span>
+                                    <span class="tag tag-green">LLM-as-a-Judge</span>
+                                    <span class="tag tag-green">Auto-Prompt</span>
+                                    <span class="tag tag-green">Qwen2.5-VL-7B</span>
+                                </p>
+                                <ul>
+                                    <li>Designed a <strong>generator + judger</strong> architecture with iterative
+                                        badcase mining and automated prompt optimization.</li>
+                                    <li>Built high-quality training data using <strong>multi-stage distillation +
+                                        self-consistency filtering</strong>, plus targeted rebalancing to emphasize
+                                        error detection.</li>
+                                    <li>Implemented alignment and reward design to improve factuality &amp; format
+                                        robustness.</li>
+                                </ul>
+                                <span class="impact-badge">Impact: Online A/B GMV +3.5%</span>
+                            </div>
+
+                            <!-- ── Recommendation / Ad ── -->
+                            <subheading style="font-size:17px; color:#1772d0; margin-top:20px; margin-bottom:8px;">
+                                Recommendation / Ad Algorithm</subheading>
+
+                            <div class="project-card">
+                                <subheading> Search Ads &amp; Keyword Recommendation (ByteDance)</subheading>
+                                <p class="project-meta">
+                                    <strong>Goal:</strong> Optimize search-ad ranking and commercial keyword
+                                    recommendation to maximize revenue while maintaining user experience.
+                                </p>
+                                <p class="project-meta">
+                                    <strong>Stack:</strong>
+                                    <span class="tag tag-green">Wide&amp;Deep</span>
+                                    <span class="tag tag-green">DIN</span>
+                                    <span class="tag tag-green">DCNv2</span>
+                                    <span class="tag tag-green">MMoE+ESMM</span>
+                                    <span class="tag tag-green">Match Pyramid</span>
+                                    <span class="tag tag-green">Differentiable NAS</span>
+                                    <span class="tag tag-green">Multi-domain Modeling</span>
+                                    <span class="tag tag-green">TensorFlow</span>
+                                    <span class="tag tag-green">C++</span>
+                                </p>
+                                <ul>
+                                    <li>Upgraded FFM &rarr; <strong>Wide&amp;Deep</strong> ranking model; added
+                                        <strong>DIN (Target Attention)</strong> for short-term user interest modeling.</li>
+                                    <li>Debiased position bias with a dedicated <strong>bias tower</strong>
+                                        (main tower + position-bias tower).</li>
+                                    <li>Added query-ad semantic matching (<strong>Match Pyramid</strong>) and
+                                        <strong>differentiable NAS</strong> for per-field embedding dimension search,
+                                        significantly reducing model size.</li>
+                                    <li>Built <strong>multi-domain CTR modeling</strong> with shared bottom +
+                                        domain-specific towers.</li>
+                                    <li>Designed CTR+CVR joint modeling via <strong>MMoE+ESMM</strong> to address
+                                        data sparsity and sample selection bias.</li>
+                                </ul>
+                                <span class="impact-badge">Impact: Search-ad ARPU +18%; Keyword-recs ARPU +31%; ¥100M+ annual revenue</span>
+                            </div>
+
+                            <div class="project-card">
+                                <subheading> News Recommendation (SmartNews US)</subheading>
+                                <p class="project-meta">
+                                    <strong>Goal:</strong> Improve candidate generation and ranking in news feed.
+                                </p>
+                                <p class="project-meta">
+                                    <strong>Stack:</strong>
+                                    <span class="tag tag-green">Two-tower (InfoNCE)</span>
+                                    <span class="tag tag-green">ANN (Faiss)</span>
+                                    <span class="tag tag-green">DCNv2</span>
+                                    <span class="tag tag-green">SENet</span>
+                                    <span class="tag tag-green">DIN</span>
+                                    <span class="tag tag-green">PLE Multi-task</span>
+                                </p>
+                                <ul>
+                                    <li>Built deep ranking with <strong>DCNv2 Cross layers, SENet, DIN</strong>
+                                        and PLE multi-task for CTR / read-time / share / dislike.</li>
+                                    <li>Led end-to-end algorithm optimization for the US news feed; delivered
+                                        <strong>6 full production launches</strong> with consistent metric gains.</li>
+                                </ul>
+                                <span class="impact-badge">Impact: PV +12.5% &nbsp;|&nbsp; Read-time +4% &nbsp;|&nbsp; 7-day active days +1% &nbsp;|&nbsp; 30-day retention +4.5% &nbsp;|&nbsp; MAU +3%</span>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- ════════════════════════════════════════════
+                     EDUCATION
+                     ════════════════════════════════════════════ -->
+                <table width="100%" align="center" border="0" cellspacing="0" cellpadding="24">
+                    <tr>
+                        <td>
+                            <heading>Education</heading>
+
+                            <div class="edu-item">
+                                <strong>Institute of Computing Technology, Chinese Academy of Sciences (CAS ICT)</strong>
+                                <br>
+                                <span class="edu-detail">
+                                    M.S. in Software Engineering &middot; 2013 &ndash; 2016
+                                </span>
+                            </div>
+
+                            <div class="edu-item">
+                                <strong>Hebei University of Technology (211)</strong>
+                                <br>
+                                <span class="edu-detail">
+                                    B.S. in Software Engineering &middot; 2009 &ndash; 2013
+                                    &nbsp;&middot;&nbsp; GPA: <strong>92.97 / 100</strong>,
+                                    Rank <strong>1 / 150</strong>
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- ════════════════════════════════════════════
+                     CONTACT
+                     ════════════════════════════════════════════ -->
+                <table width="100%" align="center" border="0" cellspacing="0" cellpadding="24">
+                    <tr>
+                        <td>
+                            <heading>Contact</heading>
+                            <!-- <p>
+                                Email: <strong><a href="mailto:tafu@coupang.com">tafu@coupang.com</a></strong>
+                                &nbsp;&middot;&nbsp;
+                                GitHub: <a href="#">&lt;your-github&gt;</a>
+                                &nbsp;&middot;&nbsp;
+                                LinkedIn: <a href="#">&lt;your-linkedin&gt;</a>
+                                &nbsp;&middot;&nbsp;
+                                Resume: <a href="#">&lt;your-resume-link&gt;</a>
+                            </p> -->
+                            <p style="margin-top:8px; color:#666; font-size:13px;">
+                                <strong>Location:</strong> Beijing, China
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- ════════════════════════════════════════════
+                     FOOTER
+                     ════════════════════════════════════════════ -->
+                <table width="100%" align="center" border="0" cellspacing="0" cellpadding="12">
+                    <tr>
+                        <td>
+                            <div class="footer">
+                                @ 2026
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>
